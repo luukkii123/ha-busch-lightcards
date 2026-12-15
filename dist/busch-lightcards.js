@@ -373,7 +373,7 @@ const BuschUI = (() => {
  * docs/entwicklung.md for why.
  */
 
-const CARD_VERSION = '0.17.1';
+const CARD_VERSION = '0.17.2';
 /**
  * M68: getCardSize's estimate in px, read off the card CSS (.main padding
  * 2 x 16, row gap 4 + one status line, the M27 state block with icon, title
@@ -2821,7 +2821,10 @@ ha-card.fg-dark {
 .icon {
     color: var(--blc-text-color, var(--primary-text-color));
     --mdc-icon-size: var(--blc-icon-size);
+    /* Centred in the space above the accent strip (4 px), not over it. */
+    margin-bottom: var(--ha-space-1, 4px);
 }
+.lit .icon { margin-bottom: 0; }
 .text {
     /* M57: beside the button in the DOM, over it on screen. */
     grid-area: identity;

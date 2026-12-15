@@ -380,6 +380,15 @@ def main():
                                 ? sr.querySelector('.slider .track').getBoundingClientRect().height : 0,
                             iconSize: getComputedStyle(sr.querySelector('.icon') || host)
                                 .getPropertyValue('--mdc-icon-size').trim(),
+                            // Restfund 24.11.: gap above the symbol and between symbol and the
+                            // 4 px accent strip (hidden on a lit card).
+                            iconGap: (() => {
+                                const m = sr.querySelector('.media'), i = sr.querySelector('.icon');
+                                if (!m || !i || !m.getClientRects().length) return null;
+                                const a = m.getBoundingClientRect(), b = i.getBoundingClientRect();
+                                const strip = m.closest('.lit') ? 0 : parseFloat(getComputedStyle(m, '::after').height) || 0;
+                                return { top: b.top - a.top, bottom: a.bottom - strip - b.bottom };
+                            })(),
                             statusDisplay: status ? getComputedStyle(status).display : null,
                             tapRole: sr.querySelector('.tap')?.getAttribute('role'),
                             tapTabIndex: sr.querySelector('.tap')?.tabIndex,
@@ -428,6 +437,9 @@ def main():
                         if name in ("mushroom", "mushroom_off"):
                             valid = valid and "mushroom" in (metrics["sliderClass"] or "").split()
                             valid = valid and round(metrics["trackHeight"]) == 28
+                        # Restfund 24.11.: the symbol sits centred above the accent strip.
+                        if metrics["iconGap"]:
+                            valid = valid and abs(metrics["iconGap"]["top"] - metrics["iconGap"]["bottom"]) <= 1
                         if name == "icon_big":
                             valid = valid and metrics["iconSize"] == "34px"
                         if name == "no_description":
