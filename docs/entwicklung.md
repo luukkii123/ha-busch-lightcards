@@ -282,6 +282,8 @@ und ein Test auf doppelte Top-Level-Namen im Bundle.
 
 ## Geprüft
 
+**15.12.2026 · 0.17.2, Restfehler Symbolkachel (Tag `v0.17.2`)** — Symbol mittig im Raum über dem Akzentstreifen (`margin-bottom: var(--ha-space-1, 4px)`, nicht bei leuchtender Karte); visual_contract.py prüft Abstand oben = Abstand zum Streifen (±1 px). Abschlusslauf `karten-20261215-122720-a30465` 35/35 grün, Bildprüfung ok, Beleg gleich.
+
 **24.11.2026 · 0.17.1, Abschlusstor (#1346, Tag `v0.17.1`)** — Kontrast/Touch in visual_contract.py (M26, 1120/1220 Prüfungen, 0 Verstöße), Offline-Kachelschrift ≥ 6,2:1. Abschlusslauf `karten-20261124-152742-0efd16` 58/58 grün, Beleg gleich.
 
 **24.11.2026 · 0.17.0, Nachholetappe J2 (#1346, Tag `v0.17.0`)** — Abstände auf --ha-space-* (M63, 2–4 px), Zustände bei 360/390 (M76). Abschlusslauf `karten-20261124-124054-53d328` 58/58 grün, Bildprüfung ok, Beleg gleich.
