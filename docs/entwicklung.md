@@ -282,6 +282,8 @@ und ein Test auf doppelte Top-Level-Namen im Bundle.
 
 ## Geprüft
 
+**17.12.2026 · 0.17.3, M55-Spielraum (Tag `v0.17.3`)** — geteilte Blöcke ohne Kommentare eingebettet, Zierlinien aus Kommentaren; acorn-AST vorher/nachher gleich bis auf Version (und Kernstempel). Abschlusslauf `karten-20261217-000912-75d7d6` 49/49 grün (1747 Node-Tests), `--beleg-pruefen` gleich (248aaecb1250); Bildvergleich Volllauf vorher `karten-20261216-222724-ae04f0` gegen nachher `karten-20261216-230140-beb75b`: 3055/3055 Bilder pixelgleich.
+
 **15.12.2026 · 0.17.2, Restfehler Symbolkachel (Tag `v0.17.2`)** — Symbol mittig im Raum über dem Akzentstreifen (`margin-bottom: var(--ha-space-1, 4px)`, nicht bei leuchtender Karte); visual_contract.py prüft Abstand oben = Abstand zum Streifen (±1 px). Abschlusslauf `karten-20261215-122720-a30465` 35/35 grün, Bildprüfung ok, Beleg gleich.
 
 **24.11.2026 · 0.17.1, Abschlusstor (#1346, Tag `v0.17.1`)** — Kontrast/Touch in visual_contract.py (M26, 1120/1220 Prüfungen, 0 Verstöße), Offline-Kachelschrift ≥ 6,2:1. Abschlusslauf `karten-20261124-152742-0efd16` 58/58 grün, Beleg gleich.
